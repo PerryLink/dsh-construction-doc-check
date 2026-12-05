@@ -11,8 +11,6 @@
 
 Un plugin verificador de carpetas para DeepSeek Harness: comprueba 12 tipos de documento exigidos por la ruta relativa y el nombre de archivo, añade dos comprobaciones de conjunto (revisiones residuales, archivos de cero bytes) y enumera solo las diferencias que puede señalar dentro del archivo — nunca abre un documento, dictamina cumplimiento ni atribuye responsabilidad.
 
-Última verificación: DeepSeek Harness.
-
 Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
