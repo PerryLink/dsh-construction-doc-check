@@ -250,6 +250,14 @@ No. Solo recorrido local de directorios y expresiones regulares sobre nombres: s
 - **La lista de faltantes nombra un documento que sí está**: confirma que está dentro de seis niveles y que su carpeta no está en `skipDirs`; sube `maxDepth` si hace falta.
 - **No se encuentra el paquete de reglas**: el error enumera todas las rutas probadas; `rulePackFile` se resuelve contra la raíz del paquete y también admite una ruta absoluta.
 
+## Lo que no hace
+
+- **No emite un dictamen de cumplimiento, legal ni de auditoría.** El informe solo enumera las discrepancias que puede señalar línea por línea dentro del material, con su fundamento. No juzga si el contenido de los documentos es correcto, si el número de copias exigido es suficiente ni si la obra se ejecutó realmente. La conclusión no la da el plugin: queda para el documentalista y el supervisor.
+- **No accede a la red, no invoca modelos ni sube materiales.** Todo se ejecuta localmente: recorre las rutas relativas y los nombres de archivo del directorio que indiques y no abre ningún contenido.
+- **No modifica el material original.** Solo recorre el directorio y compara nombres: no crea, no renombra, no borra y no escribe nada en ese directorio.
+- **Solo cubre las categorías de documentos que declara el paquete de reglas.** Las categorías que el paquete no enumera no se juzgan; los directorios ilegibles, el límite de profundidad y los directorios vacíos se informan en `warnings` en lugar de darse por buenos.
+- **Solo acepta una ruta de carpeta de documentación.** Solo lee rutas relativas y nombres de archivo, no abre el contenido y no hace OCR: el texto dentro de archivos Excel, PDF o escaneados no se comprueba.
+
 ## Compatibilidad
 
 | Superficie | Estado |
