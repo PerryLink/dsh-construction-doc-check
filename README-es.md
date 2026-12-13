@@ -59,9 +59,9 @@ Responde a cuatro preguntas:
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-flow-v5-light.svg" width="100%" alt="Estructura de dsh-construction-doc-check: un árbol de archivo documental de obra (7 directorios, 12 archivos) cuyas carpetas de categoría llevan los identificadores de regla que coincidieron con una ruta relativa (CD-001..CD-030, doce reglas); a la derecha, las dos reglas de conjunto que solo pueden leer todo files[] — CD-040 versiones residuales y CD-041 archivos de cero bytes; el recibo de una ejecución y los límites de escaneo (maxDepth 6, skipDirs, emptyFileBytes 0) cierran la figura">
 </picture>
 
-![dsh-construction-doc-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-demo.gif)
+![dsh-construction-doc-check: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Mockup ilustrativo: fotogramas animados renderizados a partir de la salida real del comando en este repositorio (no es una captura de pantalla).*
 
 ## Instalación en tres pasos
 

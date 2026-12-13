@@ -7,7 +7,7 @@
 
 # dsh-construction-doc-check
 
-Current version `0.1.10`.
+Current version `0.1.11`.
 
 **Sweep a construction document archive and get the list of which required document is missing and which clause requires it — the verdict stays with the document controller and the supervisor.**
 
@@ -61,9 +61,9 @@ It answers four questions:
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-flow-v5-light.svg" width="100%" alt="dsh-construction-doc-check structure: one construction document archive tree (7 directories, 12 files) whose category folders carry the rule ids that matched a relative path there (CD-001..CD-030, twelve rules); on the right the two set-level rules that can only read the whole files[] — CD-040 version leftovers and CD-041 zero-byte files; the run receipt and the scan bounds (maxDepth 6, skipDirs, emptyFileBytes 0) close the figure">
 </picture>
 
-![dsh-construction-doc-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-demo.gif)
+![dsh-construction-doc-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 ## Three-step setup
 

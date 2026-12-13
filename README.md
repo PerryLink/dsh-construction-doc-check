@@ -7,7 +7,7 @@
 
 # dsh-construction-doc-check
 
-当前版本 `0.1.10`。
+当前版本 `0.1.11`。
 
 **扫一遍施工资料目录，拿到「缺哪一类资料、依据哪一条」的清单——结论留给资料员与监理。**
 
@@ -39,9 +39,9 @@ dsh plugin --profile <name> add dsh-construction-doc-check
 
 ## 它是什么
 
-![dsh-construction-doc-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-demo.gif)
+![dsh-construction-doc-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-construction-doc-check` 扫描一个施工项目的资料归档目录，按相对路径与文件名核对规则库列出的每一类资料是否存在：缺哪一类、依据哪一条、归档里哪份文件算数。它同时报告两类集合级问题：同一份资料出现多份（可能残留旧版本），以及零字节文件（「有但用不了」）。
 
