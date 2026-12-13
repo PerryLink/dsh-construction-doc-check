@@ -12,5 +12,55 @@
     "alt": "Animated dsh-construction-doc-check terminal session",
     "caption": "Illustrative mockup: The same `pnpm test` run — 13/13 tests passed — assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-construction-doc-check real tool-result card: the construction_doc_check call expanded in the DeepSeek Harness Web UI",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the construction_doc_check tool result from a fixture session built with the tool's real output (13-test checker; 12 present, 0 missing over 7 directories / 12 files). Not a mockup.",
+    "real": true,
+    "illustrative": false,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T11:43:04Z",
+    "viewport": "1440x900",
+    "session_fixture": "toolview session fixture (session.v4.jsonl) materialized by 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs into an isolated DSH_HOME after validation through the shipped v4 reader restoreReleasedV4Artifact; rebuilt byte-for-byte from `session_spec` below with make-session.mjs",
+    "session_id": "toolview-construction-20261213",
+    "session_spec": {
+      "id": "toolview-construction-20261213",
+      "cwd": "/mnt/d/Projects/dsh/plugins/dsh-construction-doc-check",
+      "prompt": "扫一遍自带的施工资料归档样例，告诉我缺哪几类资料、有没有错误。",
+      "steps": [
+        {
+          "tool": "construction_doc_check",
+          "args": {
+            "dir": "/mnt/d/Projects/dsh/plugins/dsh-construction-doc-check/samples/quickstart/input/archive"
+          },
+          "result": "# 施工资料完整性核查\n\n- 检查对象：/mnt/d/Projects/dsh/plugins/dsh-construction-doc-check/samples/quickstart/input/archive\n- 规则库版本：2026.1\n- 扫描结果：7 个目录、12 个文件\n- 结果统计：缺件 0 类 · 错误 0 · 提示 0 · 参考 0\n\n## 本报告能说明什么\n\n- **只按文件名判断**：不打开文件，不核对内容，不判断填写是否合格。\n- **「没有这一类文件」= 归档无法证明做过**，不等于现场没做。\n- **不判断份数**：一个分项几十份检验批，本工具只判断「有没有」，不判断「够不够」。\n\n## 未发现缺件\n\n规则库列出的每一类资料，归档中都能按文件名找到至少一份。\n\n## 边界\n\n本报告只核对归档目录里按文件名能否找到某一类资料，不核对内容，不判断份数，不替代资料员自检与监理审查。\n缺件不等于未做：它说明归档无法证明。请按本清单补齐资料或补充说明。\n"
+        }
+      ],
+      "finalText": "扫描完成：7 个目录、12 个文件，12 类资料齐全、0 缺件、0 错误；本报告只按文件名判断，不打开文件。",
+      "createdAt": 1797129000000,
+      "title": "施工资料完整性核查（真实样例）"
+    },
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node capture-real.mjs <token-url-file> toolview-construction-20261213 construction_doc_check docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png <facts.json>",
+    "selectors": {
+      "tool_card": "[data-tool=\"construction_doc_check\"]",
+      "card_state_ok": "[data-tool=\"construction_doc_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"construction_doc_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "locator([data-tool=\"construction_doc_check\"]) count == 1",
+      "card data-state == \"ok\"",
+      "card innerText contains \"construction_doc_check\"",
+      "input JSON shows the archive dir samples/quickstart/input/archive",
+      "output contains \"# 施工资料完整性核查\"",
+      "output contains \"扫描结果：7 个目录、12 个文件\"",
+      "output contains \"结果统计：缺件 0 类 · 错误 0 · 提示 0 · 参考 0\""
+    ],
+    "capture_note": "The capture ran with the same selectors and assertions as capture-real.mjs; the workspace-expansion loop was re-queried each round in an isolated /tmp copy (the shipped loop uses a fixed index/count and can skip a collapsed workspace when several fixtures share one DSH_HOME).",
+    "image_sha256": "82e3159673d4b3a6fd17149042f79e81ee8ce18f4192bede03fc06c01b6ffff1",
+    "image_bytes": 112201
   }
 ]

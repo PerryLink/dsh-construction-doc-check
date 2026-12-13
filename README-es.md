@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-hero-en-light.webp" width="100%" alt="dsh-construction-doc-check: a la izquierda el nombre del plugin y sus frases de valor; a la derecha el recibo result.json — 12 present, 0 missing, 0 error en 7 directorios y 12 archivos — junto a la composición del paquete de reglas (14 reglas · 7 categorías) y las afirmaciones que la herramienta no hace (no abre documentos, no juzga cantidades, no emite veredicto)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de la herramienta dsh-construction-doc-check: la llamada construction_doc_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el recibo del escaneo">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>construction_doc_check</code>: el directorio del archivo como entrada y el recibo Markdown real del escaneo como salida (7 directorios, 12 archivos, 0 categorías ausentes). La sesión es un fixture construido a partir de la salida real y cargado por el host, no un mockup.</sub>
 
 # dsh-construction-doc-check
 
@@ -308,7 +309,7 @@ Estructura del directorio:
 | `samples/quickstart/` | muestra incluida, salida esperada y script de ejecución |
 | `tests/` | vitest: un fixture emparejado por regla |
 
-Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — el hero con Pillow (zh/en × claro/oscuro, cuatro WebP) y la figura de estructura como SVG escrito a mano (flow-v5, claro/oscuro) — y se pueden volver a ejecutar; el diagrama de flujo, el hero y la demo de una sola versión permanecen en `docs/assets/` para enlaces externos, y los README solo referencian el nuevo hero y el par flow-v5.
+La figura de estructura sigue generándose programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (SVG escrito a mano, flow-v5, claro/oscuro, se puede volver a ejecutar); **el hero es ahora una captura real**, `docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png`, tomada con Playwright tras renderizar la interfaz web de DSH dsh-v0.3.0-rc.1 una sesión con salida real de la herramienta creada por la tubería de `00-live/fleet-2026-12-13/assets/toolview-capture/` en un `DSH_HOME` aislado. El banner heredado, el diagrama de flujo de una sola versión y la demo permanecen en `docs/assets/` para enlaces externos.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `construction`, `archive`, `documents`, `completion`
 

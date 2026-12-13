@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.13] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool result is this plugin's genuine `construction_doc_check` output (13 tests pass; 12 present, 0 missing over 7 directories and 12 files). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors and assertions. README notes are synced to the real capture and the old generated banner/flow/demo images stay in `docs/assets/` for external deep links. No code/API change.
+
 ## [0.1.12] - 2026-12-13
 
 ### Changed

@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-hero-zh-light.webp" width="100%" alt="dsh-construction-doc-check 配图：左列是插件名、两行价值句与「只按相对路径与文件名核对」的说明；右侧是一份 result.json 回执——12 present、0 missing、0 error，7 个目录、12 个文件——旁边是规则库构成（14 条 · 7 类）与工具的边界（不打开文件、不判份数、不下结论、不认定责任）">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png" width="100%" alt="dsh-construction-doc-check 真实工具结果卡片：DeepSeek Harness Web UI 中 construction_doc_check 工具调用展开后的输入参数与输出扫描回执">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>construction_doc_check</code> 工具结果的真实渲染——输入为资料归档目录路径，输出为工具真实返回的 Markdown 扫描回执（7 个目录、12 个文件、缺件 0 类）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-construction-doc-check
 
-当前版本 `0.1.12`。
+当前版本 `0.1.13`。
 
 **扫一遍施工资料目录，拿到「缺哪一类资料、依据哪一条」的清单——结论留给资料员与监理。**
 
@@ -310,7 +311,7 @@ node samples/quickstart/run.mjs --check
 | `samples/quickstart/` | 自带样例、期望输出与试跑脚本 |
 | `tests/` | vitest：每条规则配套夹具 |
 
-README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成——hero 横幅用 Pillow（zh/en × 深浅共四张），结构图用手写 SVG（flow-v5 深浅两版）——可重复执行；旧的单版流程图、hero 与演示图保留在 `docs/assets/` 供外链使用，README 只引用新生成的 hero 与 flow-v5。
+结构图仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（手写 SVG，flow-v5 深浅两版，可重复执行）；**hero 已换成真实截图** `docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH dsh-v0.3.0-rc.1 Web UI 渲染并交给 Playwright 截图。旧的 hero 横幅、单版流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `construction`, `archive`, `documents`, `completion`
 

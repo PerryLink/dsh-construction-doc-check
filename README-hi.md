@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-hero-en-light.webp" width="100%" alt="dsh-construction-doc-check: बाईं ओर प्लगइन का नाम और उसकी मूल्य-पंक्तियाँ; दाईं ओर result.json रसीद — 7 निर्देशिकाओं और 12 फ़ाइलों पर 12 present, 0 missing, 0 error — साथ में नियम-पैक की संरचना (14 नियम · 7 श्रेणियाँ) और वे बातें जो उपकरण नहीं कहता (दस्तावेज़ नहीं खोलता, संख्या नहीं आँकता, निर्णय नहीं देता)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png" width="100%" alt="dsh-construction-doc-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में construction_doc_check कॉल खुला हुआ, इनपुट आर्ग्युमेंट और आउटपुट स्कैन रसीद के साथ">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>construction_doc_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में दस्तावेज़ संग्रह की निर्देशिका, आउटपुट में टूल की वास्तविक Markdown स्कैन रसीद (7 निर्देशिकाएँ, 12 फ़ाइलें, 0 श्रेणियाँ अनुपस्थित)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-construction-doc-check
 
@@ -308,7 +309,7 @@ node samples/quickstart/run.mjs --check
 | `samples/quickstart/` | साथ आया नमूना, अपेक्षित आउटपुट और रन स्क्रिप्ट |
 | `tests/` | vitest: हर नियम के लिए जोड़ीदार फ़िक्सचर |
 
-README की तस्वीरें [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं — hero बैनर Pillow से (zh/en × लाइट/डार्क, चार WebP) और संरचना चित्र हाथ से लिखे SVG से (flow-v5, लाइट/डार्क) — और दोबारा चलाई जा सकती हैं; पुराना एक-संस्करण फ़्लो डायग्राम, hero और डेमो `docs/assets/` में बाहरी लिंक के लिए रहते हैं, और README केवल नए hero और flow-v5 जोड़े का संदर्भ देते हैं।
+संरचना चित्र अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनता है (हाथ से लिखा SVG, flow-v5, लाइट/डार्क, दोबारा चलाया जा सकता है); **hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png`, जिसे DSH dsh-v0.3.0-rc.1 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया। पुराना hero बैनर, एक-संस्करण फ़्लो डायग्राम और डेमो बाहरी लिंक के लिए `docs/assets/` में रहते हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `construction`, `archive`, `documents`, `completion`
 

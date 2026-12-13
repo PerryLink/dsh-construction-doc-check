@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-hero-en-light.webp" width="100%" alt="dsh-construction-doc-check: the plugin name and its value lines on the left; on the right the result.json receipt — 12 present, 0 missing, 0 errors over 7 directories and 12 files — beside the rule pack composition (14 rules · 7 categories) and the claims the tool does not make (no document opened, counts not judged, no verdict)">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-construction-doc-check/main/docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png" width="100%" alt="dsh-construction-doc-check real tool-result card: the construction_doc_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and scan receipt">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>construction_doc_check</code> tool result — the archive directory path as input and the tool's genuine Markdown scan receipt as output (7 directories, 12 files, 0 missing categories). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-construction-doc-check
 
-Current version `0.1.12`.
+Current version `0.1.13`.
 
 **Sweep a construction document archive and get the list of which required document is missing and which clause requires it — the verdict stays with the document controller and the supervisor.**
 
@@ -310,7 +311,7 @@ Directory layout:
 | `samples/quickstart/` | bundled sample, expected output, run script |
 | `tests/` | vitest: a paired fixture per rule |
 
-The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) — the hero banner with Pillow (zh/en × light/dark, four WebP files) and the structure figure as hand-written SVG (flow-v5, light/dark) — and are safe to re-run; the older single-skin flow diagram, hero, and demo assets stay in `docs/assets/` for external deep links, and the READMEs reference only the new hero and flow-v5 pair.
+The structure figure is still generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hand-written SVG, flow-v5, light/dark, safe to re-run); **the hero is now a real screenshot**, `docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png`, captured with Playwright after the DSH dsh-v0.3.0-rc.1 Web UI rendered a real tool-output session built by the pipeline in `00-live/fleet-2026-12-13/assets/toolview-capture/` inside an isolated `DSH_HOME`. The generated hero banner, older single-skin flow diagram and demo assets stay in `docs/assets/` for external deep links.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `construction`, `archive`, `documents`, `completion`
 
