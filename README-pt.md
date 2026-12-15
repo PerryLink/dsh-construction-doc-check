@@ -17,7 +17,7 @@ Um plugin verificador de pastas para o DeepSeek Harness: confirma 12 tipos de do
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-construction-doc-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-construction-doc-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-construction-doc-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-construction-doc-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
@@ -246,7 +246,7 @@ Não. Apenas percurso local de diretórios e expressões regulares sobre nomes: 
 ## Resolução de problemas
 
 - **O plugin instala mas a ferramenta não aparece**: confirma que `main` resolve para `lib/index.mjs` e que `pnpm run build` o produziu; um `main` errado faz o carregador ignorar a entrada em silêncio.
-- **O `dsh plugin add` rejeita o pacote**: o intervalo de peers cobre as linhas de anfitrião `>=0.1.2-rc.1 <0.2.0` e `>=0.2.0-0 <0.3.0`; fora delas, concede uma isenção explícita ou fixa a versão do anfitrião no perfil.
+- **O `dsh plugin add` rejeita o pacote**: o intervalo de peers cobre as linhas de anfitrião `>=0.1.2-rc.1 <0.2.0`, `>=0.2.0-0 <0.3.0` e `>=0.2.3-0 <0.3.0-0`; fora delas, concede uma isenção explícita ou fixa a versão do anfitrião no perfil.
 - **Uma regra não correu**: lê os `warnings` do resultado da ferramenta e o bloco de avisos no fim do relatório; diretórios ilegíveis, limites de profundidade e uma pasta vazia ficam registados ali.
 - **A lista de faltas nomeia um documento que está no arquivo**: confirma que está dentro de seis níveis e que a pasta não está em `skipDirs`; sobe `maxDepth` se for preciso.
 - **Não se encontra o pacote de regras**: o erro enumera todos os caminhos tentados; `rulePackFile` resolve contra a raiz do pacote e também aceita um caminho absoluto.
@@ -263,7 +263,7 @@ Não. Apenas percurso local de diretórios e expressões regulares sobre nomes: 
 
 | Superfície | Estado |
 |---|---|
-| Harness | intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0`; `engines.dsh` declarado como `>=0.2.1-0 <0.3.0` |
+| Harness | intervalo de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`; `engines.dsh` declarado como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | todas (ESM puro; sem código nativo, sem rede, sem chamadas ao modelo) |
 

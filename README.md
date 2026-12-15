@@ -19,7 +19,7 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-construction-doc-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-construction-doc-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-construction-doc-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-construction-doc-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -248,7 +248,7 @@ profile patch 覆盖示例：
 ## 排障
 
 - **插件装上了但工具不出现**：确认 `main` 解析到 `lib/index.mjs`，且 `pnpm run build` 已产出该文件；`main` 写错会让加载器静默跳过该条目。
-- **`dsh plugin add` 以不兼容为由拒绝安装**：peer 范围覆盖 `>=0.1.2-rc.1 <0.2.0` 与 `>=0.2.0-0 <0.3.0` 两条宿主线；若运行时在其之外，可显式豁免或在 profile 里固定宿主版本。
+- **`dsh plugin add` 以不兼容为由拒绝安装**：peer 范围覆盖 `>=0.1.2-rc.1 <0.2.0`、`>=0.2.0-0 <0.4.0-0`、`>=0.2.3-0 <0.4.0-0` 与 `>=0.3.0-0 <0.4.0-0` 宿主线；若运行时在其之外，可显式豁免或在 profile 里固定宿主版本。
 - **某条规则没有执行**：读工具结果里的 `warnings` 与报告末尾的「提示」段；目录不可读、深度超限、空目录都会在那里写明。
 - **缺件清单里出现了明明在归档里的资料**：确认它在该目录的 6 层以内，且所在文件夹没有被 `skipDirs` 跳过；必要时调大 `maxDepth`。
 - **找不到规则库**：报错会列出所有尝试过的路径；`rulePackFile` 相对插件包根目录解析，也可传绝对路径。
@@ -265,7 +265,7 @@ profile patch 覆盖示例：
 
 | 项目 | 状态 |
 |---|---|
-| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0`；已声明 `engines.dsh`：`>=0.2.1-0 <0.3.0` |
+| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`；已声明 `engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 

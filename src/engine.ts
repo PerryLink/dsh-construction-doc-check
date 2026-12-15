@@ -233,12 +233,17 @@ export function check(pack: ConstructionPack, root: string, files: ScannedFile[]
       for (const file of files) {
         const base = baseNameOf(file.name)
         if (base === '') continue
-        const bucket = groups.get(base)
-        if (bucket === undefined) groups.set(base, [file])
+        // Only files beside each other can be stale copies of the same document;
+        // identical names in different folders are usually different archives.
+        const directory = file.path.includes('/') ? file.path.slice(0, file.path.lastIndexOf('/')) : ''
+        const key = `${directory}\u0000${base}`
+        const bucket = groups.get(key)
+        if (bucket === undefined) groups.set(key, [file])
         else bucket.push(file)
       }
-      for (const [base, bucket] of groups) {
+      for (const bucket of groups.values()) {
         if (bucket.length < 2) continue
+        const base = baseNameOf(bucket[0]?.name ?? '')
         findings.push({
           ruleId: rule.id,
           severity: rule.severity,
@@ -253,7 +258,8 @@ export function check(pack: ConstructionPack, root: string, files: ScannedFile[]
     }
     if (rule.id === 'CD-041') {
       for (const file of files) {
-        if (file.bytes > pack.scan.emptyFileBytes) continue
+        // bytes === -1 means stat() failed; that is an IO warning, not a zero-byte file.
+        if (file.bytes < 0 || file.bytes > pack.scan.emptyFileBytes) continue
         findings.push({
           ruleId: rule.id,
           severity: rule.severity,

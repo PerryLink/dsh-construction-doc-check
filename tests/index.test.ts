@@ -13,6 +13,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { check, loadPack, scan } from '../src/engine.ts'
 import { renderMarkdown } from '../src/report.ts'
 import { readFileSync } from 'node:fs'
+import { apply } from '../src/index.ts'
+import { Config as ConfigSchema } from '../src/config.ts'
 
 const PACK = readFileSync(join(import.meta.dirname, '../rules/construction-doc-check.yaml'), 'utf8')
 const pack = loadPack(PACK)
@@ -119,6 +121,40 @@ describe('check', () => {
     const finding = result.findings.find((item) => item.ruleId === 'CD-040')
     expect(finding).toBeDefined()
     expect(finding?.evidence).toHaveLength(2)
+  })
+
+  it('does not treat the same file name in different folders as stale revisions', () => {
+    const files = [
+      { path: '分部A/检验批质量验收记录.docx', name: '检验批质量验收记录.docx', bytes: 10 },
+      { path: '分部B/检验批质量验收记录.docx', name: '检验批质量验收记录.docx', bytes: 10 },
+    ]
+    const result = check(pack, '/root', files, 2)
+    expect(result.findings.some((item) => item.ruleId === 'CD-040')).toBe(false)
+  })
+
+  it('does not report a stat failure sentinel as a zero-byte file', () => {
+    const files = [{ path: '施工记录/施工日志.docx', name: '施工日志.docx', bytes: -1 }]
+    const result = check(pack, '/root', files, 1)
+    expect(result.findings.some((item) => item.ruleId === 'CD-041')).toBe(false)
+  })
+})
+
+describe('tool input', () => {
+  it('rejects a missing archive directory instead of reporting all rules missing', async () => {
+    const registered: unknown[] = []
+    const ctx = {
+      tools: {
+        register: (tool: unknown) => {
+          registered.push(tool)
+          return () => {}
+        },
+      },
+    }
+    apply(ctx as never, ConfigSchema(null))
+    const tool = registered[0] as { execute: (args: unknown, exec: { signal: AbortSignal }) => Promise<unknown> }
+    await expect(
+      tool.execute({ dir: '/tmp/dsh-construction-missing-dir-round2' }, { signal: new AbortController().signal }),
+    ).rejects.toThrow(/不存在或不可访问/)
   })
 })
 

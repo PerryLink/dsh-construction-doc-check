@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { dirname, isAbsolute, join, resolve } from 'node:path'
 import type { Context } from '@deepseek-ai/cordis'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { Config } from './config.ts'
 import type { Config as ConfigShape } from './config.ts'
-import { check, loadPack, scan } from './engine.ts'
+import { check, ConstructionError, loadPack, scan } from './engine.ts'
 import { findingJson, renderMarkdown } from './report.ts'
 
 export const name = 'dsh-construction-doc-check'
@@ -89,6 +89,13 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       async execute(args, exec) {
         if (args.dir === undefined || args.dir.trim() === '') throw new Error('必须提供 dir（资料归档目录）')
         const root = resolve(args.dir)
+        let info
+        try {
+          info = statSync(root)
+        } catch {
+          throw new ConstructionError(`资料归档目录不存在或不可访问：${root}`)
+        }
+        if (!info.isDirectory()) throw new ConstructionError(`目标不是目录：${root}`)
         exec.signal.throwIfAborted()
 
         const packPath = resolvePackageFile(args.rulePackFile?.trim() || config.rulePackFile)

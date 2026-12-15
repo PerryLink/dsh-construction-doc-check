@@ -17,7 +17,7 @@ DeepSeek Harness के लिए एक फ़ोल्डर-स्तरी�
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-construction-doc-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-construction-doc-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-construction-doc-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-construction-doc-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -246,7 +246,7 @@ dsh plugin --profile <name> add dsh-construction-doc-check
 ## समस्या निवारण
 
 - **प्लगइन इंस्टॉल हो गया पर उपकरण नहीं दिखता**: जाँचें कि `main` का लक्ष्य `lib/index.mjs` है और `pnpm run build` ने उसे बनाया है; गलत `main` पर लोडर प्रविष्टि चुपचाप छोड़ देता है।
-- **`dsh plugin add` असंगतता के कारण मना करता है**: peer सीमा होस्ट की `>=0.1.2-rc.1 <0.2.0` और `>=0.2.0-0 <0.3.0` पंक्तियों को कवर करती है; उनके बाहर स्पष्ट छूट दें या प्रोफ़ाइल में होस्ट संस्करण स्थिर करें।
+- **`dsh plugin add` असंगतता के कारण मना करता है**: peer सीमा होस्ट की `>=0.1.2-rc.1 <0.2.0`, `>=0.2.0-0 <0.4.0-0`, `>=0.2.3-0 <0.4.0-0` और `>=0.3.0-0 <0.4.0-0` पंक्तियों को कवर करती है; उनके बाहर स्पष्ट छूट दें या प्रोफ़ाइल में होस्ट संस्करण स्थिर करें।
 - **कोई नियम नहीं चला**: उपकरण परिणाम के `warnings` और रिपोर्ट के अंत की चेतावनी सूची पढ़ें; अपठनीय निर्देशिका, गहराई सीमा और खाली फ़ोल्डर वहीं दर्ज होते हैं।
 - **अनुपस्थित सूची में वह दस्तावेज़ आ गया जो संग्रह में है**: जाँचें कि वह छह स्तरों के भीतर है और उसका फ़ोल्डर `skipDirs` में नहीं है; ज़रूरत हो तो `maxDepth` बढ़ाइए।
 - **नियम-पैक नहीं मिलता**: त्रुटि सभी आज़माए गए पथ बताती है; `rulePackFile` पैकेज रूट के सापेक्ष हल होता है और पूर्ण पथ भी स्वीकार्य है।
@@ -263,7 +263,7 @@ dsh plugin --profile <name> add dsh-construction-doc-check
 
 | सतह | स्थिति |
 |---|---|
-| Harness | peer सीमा `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0`; `engines.dsh` घोषित `>=0.2.1-0 <0.3.0` |
+| Harness | peer सीमा `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0`; `engines.dsh` घोषित `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | प्लेटफ़ॉर्म | सभी (शुद्ध ESM; कोई नेटिव कोड नहीं, कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं) |
 
