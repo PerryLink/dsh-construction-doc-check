@@ -254,7 +254,7 @@ Não. Apenas percurso local de diretórios e expressões regulares sobre nomes: 
 ## O que ele não faz
 
 - **Não emite parecer de conformidade, jurídico nem de auditoria.** O relatório apenas lista as divergências que consegue apontar linha a linha dentro do material, com o fundamento declarado. Não julga se o conteúdo dos documentos está correto, se o número exigido de vias é suficiente nem se a obra foi de fato executada. A conclusão não é do plugin: fica com o documentalista e o supervisor.
-- **Não acessa a rede, não chama modelos nem envia materiais.** Tudo roda localmente: percorre os caminhos relativos e os nomes de arquivo da pasta que você indicar e não abre nenhum conteúdo.
+- **Não acessa a rede, não chama modelos, não envia materiais nem telemetria.** Tudo roda localmente: percorre os caminhos relativos e os nomes de arquivo da pasta que você indicar e não abre nenhum conteúdo.
 - **Não altera o material original.** Apenas percorre a pasta e compara nomes: não cria, não renomeia, não exclui e não grava nada nessa pasta.
 - **Cobre apenas as categorias de documentos que o pacote de regras declara.** Categorias que o pacote não lista não são julgadas; pastas ilegíveis, o limite de profundidade e pastas vazias são informados em `warnings`, em vez de passarem em silêncio.
 - **Aceita apenas um caminho de pasta de documentos.** Lê apenas caminhos relativos e nomes de arquivo, não abre o conteúdo e não faz OCR — o texto dentro de arquivos Excel, PDF ou digitalizados não é conferido.

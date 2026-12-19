@@ -256,7 +256,7 @@ No. Local directory walks and file-name regexes only — no network requests, no
 ## What it does not do
 
 - **It does not issue a compliance, legal, or audit verdict.** The report lists only the discrepancies it can point to line by line inside the material, with their stated basis. It does not judge whether document contents are acceptable, whether the required number of copies is present, or whether the work was actually done on site. The conclusion stays with the records clerk and the supervisor.
-- **It does not use the network, call a model, or upload material.** Everything runs locally: it walks the relative paths and file names of the directory you name and opens no file contents.
+- **It does not use the network, call a model, upload material, or send telemetry.** Everything runs locally: it walks the relative paths and file names of the directory you name and opens no file contents.
 - **It does not modify the source material.** It only walks the directory and matches names: it creates, renames, and deletes nothing and writes nothing into that directory.
 - **It covers only the document categories the rule pack declares.** Categories the pack does not list are not judged; unreadable directories, the depth limit, and empty directories are reported as `warnings` instead of passing silently.
 - **It accepts a document-folder path only.** It reads relative paths and file names only, opens no file contents, and does no OCR — text inside Excel, PDF, or scanned files is not checked.
