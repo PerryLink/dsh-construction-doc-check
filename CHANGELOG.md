@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.16] - 2026-12-20
+
+- Add v2 modules, tests and main-entry wiring.
+
 - Docs: added explicit no-telemetry wording to the five-language "what it does not do" section and a `docs/USE-CASE.md` walkthrough covering the synthetic archive and a deliberate missing-report run (real output). No code/API change.
 
 ## [0.1.15] - 2026-12-18
