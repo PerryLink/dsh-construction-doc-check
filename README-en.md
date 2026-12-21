@@ -8,7 +8,7 @@
 
 # dsh-construction-doc-check
 
-Current version `0.1.16`.
+Current version `0.1.17`.
 
 **Sweep a construction document archive and get the list of which required document is missing and which clause requires it — the verdict stays with the document controller and the supervisor.**
 
