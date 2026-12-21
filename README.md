@@ -104,6 +104,15 @@ dsh plugin --profile <name> add dsh-construction-doc-check
 
 **卸载**：`dsh plugin --profile <name> remove dsh-construction-doc-check`（或从 profile patch 删掉该行）。
 
+### 运行时开销与权限速览
+
+| 维度 | 声明与边界 |
+|---|---|
+| **挂载组件** | 1 个宿主工具（`construction_doc_check`）与随包版本化规则库（`rules/construction-doc-check.yaml`，12 类规定资料 + 2 条集合级检查） |
+| **权限与隔离** | 只读遍历用户传入的施工资料目录结构、相对路径与文件大小，不打开文件内容，不写盘（`writes: []`） |
+| **外联与网络** | 零外联（`network: false`）；无外部服务依赖 |
+| **模型与上下文开销** | 0 模型调用；纯 ESM 正则与目录遍历确定性执行，受 `maxDepth` 上限约束，结果仅列缺件与集合级问题 |
+
 ## 核心能力
 
 `dsh-construction-doc-check` 注册 `construction_doc_check` 工具：传入资料归档目录，套用随包的版本化规则库，返回一份报告。
