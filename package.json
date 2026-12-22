@@ -1,6 +1,6 @@
 {
   "name": "dsh-construction-doc-check",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "Construction archive directory checker for DeepSeek Harness: verifies 12 required document categories by relative path and flags stale version duplicates or zero-byte files. Read-only, offline, filename-only inspection.",
   "type": "module",
   "main": "lib/index.mjs",
