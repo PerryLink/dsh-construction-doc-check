@@ -70,7 +70,7 @@ Substitua `rulePackFile` (padrão `rules/construction-doc-check.yaml`) e `timeou
 ## Compatibilidade
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · Scanner de diretórios offline somente leitura
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node.js `>=24.9.0 <25` · Scanner de diretórios offline somente leitura
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
