@@ -20,6 +20,13 @@ Construction archive directory checker for DeepSeek Harness: verifies 12 require
 dsh plugin --profile <name> add dsh-construction-doc-check
 ```
 
+### Try this first after install
+
+> 用自带样例扫描一遍施工资料目录，告诉我哪些类别齐全、哪些缺件。
+
+*(Bundled sample: `samples/quickstart/input/archive`)*
+
+
 ### 2. Run with the bundled sample
 
 Ask DeepSeek Harness in chat:
