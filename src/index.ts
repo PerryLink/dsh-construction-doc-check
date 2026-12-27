@@ -45,6 +45,7 @@ export function resolvePackageFile(relative: string): string {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,
@@ -87,6 +88,10 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       timeoutMs: config.timeoutMs,
       isConcurrencySafe: () => true,
       async execute(args, exec) {
+        const signal =
+          fiberSignal && typeof AbortSignal.any === 'function'
+            ? AbortSignal.any([fiberSignal, exec.signal])
+            : exec.signal
         if (args.dir === undefined || args.dir.trim() === '') throw new Error('必须提供 dir（资料归档目录）')
         const root = resolve(args.dir)
         let info
@@ -96,14 +101,14 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
           throw new ConstructionError(`资料归档目录不存在或不可访问：${root}`)
         }
         if (!info.isDirectory()) throw new ConstructionError(`目标不是目录：${root}`)
-        exec.signal.throwIfAborted()
+        signal.throwIfAborted()
 
         const packPath = resolvePackageFile(args.rulePackFile?.trim() || config.rulePackFile)
-        const pack = loadPack(await readFile(packPath, 'utf8'))
+        const pack = loadPack(await readFile(packPath, { encoding: 'utf8', signal }))
         if (args.maxDepth !== undefined) pack.scan.maxDepth = args.maxDepth
 
         const { files, dirs, warnings: scanWarnings } = await scan(root, pack.scan)
-        exec.signal.throwIfAborted()
+        signal.throwIfAborted()
 
         const result = check(pack, root, files, dirs)
         result.warnings.unshift(...scanWarnings)

@@ -8,6 +8,11 @@
 
 ![dsh-construction-doc-check 工具卡片](docs/assets/dsh-construction-doc-check-tool-card-2026-12-13.png)
 
+
+### 装完后第一句试试
+
+> 用自带样例扫描一遍施工资料目录，告诉我哪些类别齐全、哪些缺件。
+
 ## 简介
 
 `dsh-construction-doc-check` 是面向施工资料员、监理与建设单位资料管理人员的 DeepSeek Harness（DSH）目录级核查插件（同时作为已弃用插件 `dsh-settlement-docs` 的推荐替代方案）。它无需先人工整理台账，直接只读遍历施工项目归档文件夹，按相对路径与文件名匹配随包 14 条规则（12 类规定资料 + 2 条集合级检查），即时输出“缺哪一类、依据哪一条、哪些文件疑似多版本或零字节”的扫描清单。
@@ -35,6 +40,11 @@ node samples/quickstart/run.mjs --check
 插件将扫描 `samples/quickstart/input/archive`（7 个目录、12 个文件），输出各类别齐备统计与结构化 `resultJson`。
 
 ![dsh-construction-doc-check 快速上手示例](docs/assets/quickstart.png)
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -70,7 +80,7 @@ node samples/quickstart/run.mjs --check
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 纯本地只读目录扫描
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 纯本地只读目录扫描
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
