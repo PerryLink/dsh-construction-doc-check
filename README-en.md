@@ -77,7 +77,7 @@ Override `rulePackFile` (default `rules/construction-doc-check.yaml`) and `timeo
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · Offline read-only directory scanner
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` · Offline read-only directory scanner
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
