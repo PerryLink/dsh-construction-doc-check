@@ -7,6 +7,7 @@ import { Config } from './config.ts'
 import type { Config as ConfigShape } from './config.ts'
 import { check, ConstructionError, loadPack, scan } from './engine.ts'
 import { findingJson, renderMarkdown } from './report.ts'
+import { isFiberLive, withScopedSignal } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'dsh-construction-doc-check'
 export const inject = ['tools']
@@ -45,9 +46,8 @@ export function resolvePackageFile(relative: string): string {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  const fiberSignal = fiber?.signal
-  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
+  if (!isFiberLive(ctx)) return () => {}
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,
@@ -90,19 +90,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       timeoutMs: config.timeoutMs,
       isConcurrencySafe: () => true,
       async execute(args, exec) {
-        const scoped = fiberSignal ? new AbortController() : undefined
-        const onFiberAbort = scoped ? () => scoped.abort(fiberSignal?.reason) : undefined
-        const onExecAbort = scoped ? () => scoped.abort(exec.signal.reason) : undefined
-        if (scoped && fiberSignal && onFiberAbort && onExecAbort) {
-          if (fiberSignal.aborted) scoped.abort(fiberSignal.reason)
-          else if (exec.signal.aborted) scoped.abort(exec.signal.reason)
-          else {
-            fiberSignal.addEventListener('abort', onFiberAbort, { once: true })
-            exec.signal.addEventListener('abort', onExecAbort, { once: true })
-          }
-        }
-        const signal = scoped ? scoped.signal : exec.signal
-        try {
+        return withScopedSignal(fiberSignal, exec.signal, async (signal) => {
           if (args.dir === undefined || args.dir.trim() === '') throw new Error('必须提供 dir（资料归档目录）')
           const root = resolve(args.dir)
           let info
@@ -137,10 +125,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
             markdown,
             resultJson: JSON.stringify(findingJson(result)),
           }
-        } finally {
-          if (onFiberAbort) fiberSignal?.removeEventListener('abort', onFiberAbort)
-          if (onExecAbort) exec.signal.removeEventListener('abort', onExecAbort)
-        }
+        })
       },
     }),
   )
