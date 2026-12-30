@@ -45,7 +45,9 @@ export function resolvePackageFile(relative: string): string {
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,
@@ -88,43 +90,56 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       timeoutMs: config.timeoutMs,
       isConcurrencySafe: () => true,
       async execute(args, exec) {
-        const signal =
-          fiberSignal && typeof AbortSignal.any === 'function'
-            ? AbortSignal.any([fiberSignal, exec.signal])
-            : exec.signal
-        if (args.dir === undefined || args.dir.trim() === '') throw new Error('必须提供 dir（资料归档目录）')
-        const root = resolve(args.dir)
-        let info
-        try {
-          info = statSync(root)
-        } catch {
-          throw new ConstructionError(`资料归档目录不存在或不可访问：${root}`)
+        const scoped = fiberSignal ? new AbortController() : undefined
+        const onFiberAbort = scoped ? () => scoped.abort(fiberSignal?.reason) : undefined
+        const onExecAbort = scoped ? () => scoped.abort(exec.signal.reason) : undefined
+        if (scoped && fiberSignal && onFiberAbort && onExecAbort) {
+          if (fiberSignal.aborted) scoped.abort(fiberSignal.reason)
+          else if (exec.signal.aborted) scoped.abort(exec.signal.reason)
+          else {
+            fiberSignal.addEventListener('abort', onFiberAbort, { once: true })
+            exec.signal.addEventListener('abort', onExecAbort, { once: true })
+          }
         }
-        if (!info.isDirectory()) throw new ConstructionError(`目标不是目录：${root}`)
-        signal.throwIfAborted()
+        const signal = scoped ? scoped.signal : exec.signal
+        try {
+          if (args.dir === undefined || args.dir.trim() === '') throw new Error('必须提供 dir（资料归档目录）')
+          const root = resolve(args.dir)
+          let info
+          try {
+            info = statSync(root)
+          } catch {
+            throw new ConstructionError(`资料归档目录不存在或不可访问：${root}`)
+          }
+          if (!info.isDirectory()) throw new ConstructionError(`目标不是目录：${root}`)
+          signal.throwIfAborted()
 
-        const packPath = resolvePackageFile(args.rulePackFile?.trim() || config.rulePackFile)
-        const pack = loadPack(await readFile(packPath, { encoding: 'utf8', signal }))
-        if (args.maxDepth !== undefined) pack.scan.maxDepth = args.maxDepth
+          const packPath = resolvePackageFile(args.rulePackFile?.trim() || config.rulePackFile)
+          const pack = loadPack(await readFile(packPath, { encoding: 'utf8', signal }))
+          if (args.maxDepth !== undefined) pack.scan.maxDepth = args.maxDepth
 
-        const { files, dirs, warnings: scanWarnings } = await scan(root, pack.scan)
-        signal.throwIfAborted()
+          const { files, dirs, warnings: scanWarnings } = await scan(root, pack.scan)
+          signal.throwIfAborted()
 
-        const result = check(pack, root, files, dirs)
-        result.warnings.unshift(...scanWarnings)
-        const markdown = renderMarkdown(result, pack.version)
-        const missingCategories = result.findings
-          .filter((item) => item.message.includes('没有找到'))
-          .map((item) => `${item.ruleId} ${item.title}`)
+          const result = check(pack, root, files, dirs)
+          result.warnings.unshift(...scanWarnings)
+          const markdown = renderMarkdown(result, pack.version)
+          const missingCategories = result.findings
+            .filter((item) => item.message.includes('没有找到'))
+            .map((item) => `${item.ruleId} ${item.title}`)
 
-        return {
-          plugin: name,
-          target: root,
-          packVersion: pack.version,
-          summary: { ...result.summary, filesScanned: files.length },
-          missingCategories,
-          markdown,
-          resultJson: JSON.stringify(findingJson(result)),
+          return {
+            plugin: name,
+            target: root,
+            packVersion: pack.version,
+            summary: { ...result.summary, filesScanned: files.length },
+            missingCategories,
+            markdown,
+            resultJson: JSON.stringify(findingJson(result)),
+          }
+        } finally {
+          if (onFiberAbort) fiberSignal?.removeEventListener('abort', onFiberAbort)
+          if (onExecAbort) exec.signal.removeEventListener('abort', onExecAbort)
         }
       },
     }),
