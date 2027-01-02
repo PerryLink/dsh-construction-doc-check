@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Construction document check",
-    "description": "Sweep a construction document archive and get the list of which required document is missing and which clause requires it — the verdict stays with the document controller and the supervisor."
+    "description": "Sweep a construction document archive and get the list of which required document is missing and which clause requires it — the verdict stays with the document controller and the supervisor.",
+    "detail": "docs/MARKET-en.md"
   }
 }
